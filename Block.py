@@ -1,5 +1,5 @@
 import pygame
-from progect.types_ import Camera, get_color
+from types_ import Camera, get_color
 from math import cos, sin, radians
 
 class Block():

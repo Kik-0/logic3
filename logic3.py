@@ -1,6 +1,6 @@
 import pygame
-from progect.Block import *
-from progect.types_ import *
+from Block import *
+from types_ import *
 from math import cos, sin, radians
 from copy import copy
 
