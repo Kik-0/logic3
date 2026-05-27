@@ -56,7 +56,7 @@ _logo = ""
 for i in __file__.split("\\")[:-1]: _logo += i + "\\"
 try:pygame.display.set_icon(pygame.image.load(_logo + "logic3Logo64x64.png"))
 except:print("Icon not found :(")
-textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L/k - save/load/ecsport\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - CLOLSE/OPEN HINT <--"
+textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L/K - save/load/ecsport\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - CLOLSE/OPEN HINT <--"
 
 def cleanup_connections():
     global connections
@@ -141,7 +141,7 @@ def main():
                 if event.key == pygame.K_TAB:
                     global textHint
                     if textHint != "":textHint = ""
-                    else:textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L - save/load\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - clolse/open hint"
+                    else:textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L/K - save/load/ecsport\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - clolse/open hint"
 
                 if event.key == pygame.K_LSHIFT:
                     selection=True
