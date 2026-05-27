@@ -63,7 +63,7 @@ def cleanup_connections():
     connections = [c for c in connections if c.blockInput in objs and c.blockOut in objs]
 
 def main():
-    global pending_connection
+    global pending_connection, mw
     ClassBlock=Test
     selection=False
     selected_port=None
@@ -71,6 +71,7 @@ def main():
     copy_objs:list[Block]=[]
     copy_connections:list[Connection]=[]
     stopFrames=nextFrames=True
+    _f11=False
 
     size = mw.get_size()
     while 1:
@@ -148,6 +149,13 @@ def main():
 
                 if event.key == pygame.K_o:stopFrames=not stopFrames
                 if event.key == pygame.K_p:nextFrames=True
+
+                if event.key == pygame.K_F11:
+                    from pyautogui import size as screenSize
+                    _f11=not _f11
+                    if _f11:mw=pygame.display.set_mode(screenSize(), flags=pygame.FULLSCREEN)
+                    else:mw=pygame.display.set_mode(screenSize(), flags=20)
+                    size = mw.get_size()
 
             if event.type == pygame.KEYUP:
                 if event.key == pygame.K_LSHIFT:
