@@ -425,7 +425,6 @@ def _getfile():
     from sys import argv as sys_argv
     try:
         for i in sys_argv[1:]:
-            print("::",i)
             try:
                 with open(i, "r") as f:
                     lines = f.readlines()
