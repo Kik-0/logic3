@@ -421,6 +421,31 @@ def main():
         nextFrames = False
         _ms = clock.tick(255)
 
+def _getfile():
+    from sys import argv as sys_argv
+    try:
+        for i in sys_argv[1:]:
+            print("::",i)
+            try:
+                with open(i, "r") as f:
+                    lines = f.readlines()
+                    objs.clear()
+                    objs_set.clear()
+                    connections.clear()
+                    for line in lines:
+                        parts = line.split()
+                        if parts[0] == "Connection":
+                            _, blockInputIndex, blockOutIndex, input_index, output_index = parts
+                            connections.append(Connection(objs[int(blockInputIndex)], objs[int(blockOutIndex)], int(input_index), int(output_index)))
+                        else:
+                            class_name, lx2, ly2, la, lsize = parts
+                            cls = globals()[class_name]
+                            new_b = cls(float(lx2), float(ly2), float(la), float(lsize))
+                            _add_obj(new_b)
+                break
+            except Exception as e:pass
+    except:pass
 
 if __name__ == "__main__":
+    _getfile()
     main()
