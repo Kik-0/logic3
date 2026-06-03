@@ -57,13 +57,15 @@ for i in __file__.split("\\")[:-1]: _logo += i + "\\"
 try:pygame.display.set_icon(pygame.image.load(_logo + "logic3Logo64x64.png"))
 except:print("Icon not found :(")
 textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L/K - save/load/ecsport\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - CLOLSE/OPEN HINT <--"
+hint_lines = [font.render(line, True, (255, 255, 255)) for line in textHint.split("\n")]
 
 def cleanup_connections():
     global connections
-    connections = [c for c in connections if c.blockInput in objs and c.blockOut in objs]
+    objs_set = set(objs)  # Поиск в set занимает O(1)
+    connections = [c for c in connections if c.blockInput in objs_set and c.blockOut in objs_set]
 
 def main():
-    global pending_connection, mw
+    global pending_connection, mw, hint_lines
     ClassBlock=Test
     selection=False
     selected_port=None
@@ -74,6 +76,7 @@ def main():
     _f11=False
 
     size = mw.get_size()
+    _ms=None
     while 1:
         x=y=0
         for j in target_objs:
@@ -137,11 +140,13 @@ def main():
                         _.blockInput = __[copy_objs.index(c.blockInput)]
                         _.blockOut = __[copy_objs.index(c.blockOut)]
                         connections.append(_)
+                    cleanup_connections()
 
                 if event.key == pygame.K_TAB:
                     global textHint
                     if textHint != "":textHint = ""
                     else:textHint = "1-7 (0, + or =) - Blocks\nleft click to create\nwasd - move\nq and e - rotate90\nr and t - rotate1\nControl + C/V - copy/paste\nControl + S/L/K - save/load/ecsport\nf - move Block\nshift - select multiple\nright click - select closest\nright click on connection - delete connection\no - stop Frames\np - next Frame\nTAB - clolse/open hint"
+                    hint_lines = [font.render(line, True, (255, 255, 255)) for line in textHint.split("\n")]
 
                 if event.key == pygame.K_LSHIFT:
                     selection=True
@@ -255,7 +260,6 @@ def main():
                         t=max(-1,min(t,0))
                         px=A[0]+t*dx
                         py=A[1]+t*dy
-                        pygame.draw.line(mw, [0, 0, 255] if (((world_mouse_x-px)**2+(world_mouse_y-py)**2)*.5)>1 else [255, 0, 255], [(world_mouse_x+camera.x)*camera.zoom, (world_mouse_y+camera.y)*camera.zoom], [(px+camera.x)*camera.zoom, (py+camera.y)*camera.zoom])
                         if (((world_mouse_x-px)**2+(world_mouse_y-py)**2)*.5)<1:
                             connections.remove(i)
                             break
@@ -277,17 +281,17 @@ def main():
 
         mw.fill((0, 0, 0))
 
-        textBlock = font.render(f"{ClassBlock.__name__} {len(objs)} {'' if stopFrames else "stop"}", True, (255, 255, 255))
+        textBlock = font.render(f"{ClassBlock.__name__} {len(objs)} {'' if stopFrames else "stop"} {_ms}", True, (255, 255, 255))
         mw.blit(textBlock, (0, size[1]-textBlock.get_height()))
-        for i, line in enumerate(textHint.split("\n")):
-            textHintLine = font.render(line, True, (255, 255, 255))
-            mw.blit(textHintLine, (0, size[1]-textBlock.get_height()-(len(textHint.split("\n"))-i)*textHintLine.get_height()))
+        current_y = size[1] - textBlock.get_height()
+        for textHintLine in reversed(hint_lines):
+            current_y -= textHintLine.get_height()
+            mw.blit(textHintLine, (0, current_y))
 
         if selection:
             endX, endY= pygame.mouse.get_pos()
             pygame.draw.lines(mw, [0, 0, 255], 1, [[startX, startY], [endX, startY], [endX, endY], [startX, endY]])
 
-        cleanup_connections()
         for i in connections:i.draw(mw)
         for i in objs:i.draw(mw)
         if selected_port is not None:
@@ -383,7 +387,7 @@ def main():
 
         pygame.display.update()
         nextFrames=False
-        clock.tick(255)
+        _ms=clock.tick(255)
 
 if __name__ == "__main__":
     main()
