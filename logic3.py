@@ -111,6 +111,39 @@ def main():
                 pygame.quit()
                 return
 
+            if event.type == pygame.DROPFILE:
+                _ecsport = keys[pygame.K_k]
+                _lenObj = len(objs)
+                try:
+                    with open(event.file, "r") as f:
+                        lines = f.readlines()
+                        if not _ecsport:
+                            objs.clear()
+                            objs_set.clear()
+                            connections.clear()
+                        target_objs.clear()
+                        for line in lines:
+                            parts = line.split()
+                            if parts[0] == "Connection":
+                                _, blockInputIndex, blockOutIndex, input_index, output_index = parts
+                                if not _ecsport:
+                                    connections.append(Connection(objs[int(blockInputIndex)], objs[int(blockOutIndex)], int(input_index), int(output_index)))
+                                else:
+                                    connections.append(Connection(objs[int(blockInputIndex)+_lenObj], objs[int(blockOutIndex)+_lenObj], int(input_index), int(output_index)))
+                            else:
+                                class_name, lx2, ly2, la, lsize = parts
+                                cls = globals()[class_name]
+                                new_b = cls(float(lx2), float(ly2), float(la), float(lsize))
+                                _add_obj(new_b)
+                                if _ecsport: target_objs.append(new_b)
+                        _recalc_centre()
+                except Exception as e:
+                    print("Error loading file:", e)
+                    mw.blit(font.render("Error loading file:"+str(e)+":(", True, (255,0,0), (0,0,0)), (0,0))
+                    pygame.display.update()
+                    pygame.time.wait(1000)
+                size = mw.get_size()
+
             if event.type == pygame.WINDOWRESIZED:
                 size = mw.get_size()
 
