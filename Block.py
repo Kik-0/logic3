@@ -378,6 +378,65 @@ class XOR_plus(Block):
         _draw_input_stubs_xor(self, mw)
 
 
+class XOR_sum(Block):
+    def __init__(self, x, y, a, size=10):
+        super().__init__(x, y, a, size)
+
+    def set_connection(self):
+        self.out = [0]
+        self.input = [0, 0]
+        self.input_pos_end = [None, None]
+        self.update_connection_pos()
+
+    def update_connection_pos(self):
+        self.out_pos = [[lx_(self, 0, 1.5), ly_(self, 0, 1.5)]]
+        self.input_pos = _tri_input_pos(self)
+
+    def update(self):
+        if self.input[0] == self.input[1] == 0:self.out[0] = 0
+        elif self.input[0] == self.input[1]:self.out[0] = 1 if sum(self.input) < 0 else -1
+        else:self.out[0]=sum(self.input)
+
+    def draw(self, mw, color=[255, 255, 255]):
+        p = [
+            [lx(self, 120, 1), ly(self, 120, 1)],
+            [lx(self, 240, 1), ly(self, 240, 1)],
+        ]
+        a = self.a;  sz = self.size
+        zoom = self.cam.zoom;  cx = self.cam.x;  cy = self.cam.y
+        ca180 = _cos(a+180);  sa180 = _sin(a+180)
+        p2 = [
+            [zoom*((lx_(self,120,1)+cx) + sz*0.1*ca180),
+             zoom*((ly_(self,120,1)+cy) + sz*0.1*sa180)],
+            [zoom*((lx_(self,240,1)+cx) + sz*0.1*ca180),
+             zoom*((ly_(self,240,1)+cy) + sz*0.1*sa180)],
+        ]
+        rect1 = _or_rect(self, 0)
+        rect2 = _or_rect(self, 1)
+        pygame.draw.arc(mw, color, rect1, radians((a-30)*-1),   radians((a-(60+30))*-1))
+        pygame.draw.arc(mw, color, rect2, radians((a+90)*-1),   radians((a-(60)+90)*-1))
+        pygame.draw.lines(mw, color, 0, p)
+        pygame.draw.lines(mw, color, 0, p2)
+        pygame.draw.line(mw, get_color(self.out[0]),
+                         (lx(self, 0, 1),   ly(self, 0, 1)),
+                         (lx(self, 0, 1.5), ly(self, 0, 1.5)))
+        pygame.draw.line(mw, get_color(self.out[0]), [
+            lx(self, 0, -.3),ly(self,0, -.3)
+        ],[
+            lx(self, 0,.3),ly(self,0,.3)
+        ])
+        pygame.draw.line(mw, get_color(self.out[0]), [
+            lx(self, 90, -.3),ly(self,90, -.3)
+        ],[
+            lx(self, 90,.3),ly(self,90,.3)
+        ])
+        pygame.draw.line(mw, get_color(self.out[0]), [
+            lx(self,-45,.2),ly(self,-45,.2)
+        ],[
+            lx(self, 45,.2),ly(self,45,.2)
+        ])
+        _draw_input_stubs_xor(self, mw)
+
 class NOT(Block):
     def __init__(self, x, y, a, size=10):
         super().__init__(x, y, a, size)
