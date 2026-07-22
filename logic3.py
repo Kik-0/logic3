@@ -87,6 +87,7 @@ def main():
     target_objs: list[Block] = []
     copy_objs: list[Block] = []
     copy_connections: list[Connection] = []
+    IntPoz=False
     stopFrames = nextFrames = True
     _f11 = False
 
@@ -208,6 +209,7 @@ def main():
 
                 if event.key == pygame.K_o: stopFrames = not stopFrames
                 if event.key == pygame.K_p: nextFrames = True
+                if event.key == pygame.K_i: IntPoz = not IntPoz
 
                 if event.key == pygame.K_F11:
                     from pyautogui import size as screenSize
@@ -329,7 +331,7 @@ def main():
 
         mw.fill((0, 0, 0))
 
-        textBlock = font.render(f"{ClassBlock.__name__} {len(objs)} {'' if stopFrames else 'stop'} {_ms}", True, (255, 255, 255))
+        textBlock = font.render(f"{ClassBlock.__name__} {len(objs)} {'' if stopFrames else 'stop'} {_ms} {"int" if IntPoz else ''}", True, (255, 255, 255))
         mw.blit(textBlock, (0, size[1]-textBlock.get_height()))
         current_y = size[1] - textBlock.get_height()
         for textHintLine in reversed(hint_lines):
@@ -387,7 +389,7 @@ def main():
                 i.size = ((x-Mx)**2 + (y-My)**2)**0.5
             if keys[pygame.K_x]:
                 _remove_obj(i)
-            if keys[pygame.K_i]:
+            if IntPoz:
                 i.x=int(i.x)
                 i.y=int(i.y)
                 i.a=int(i.a)
